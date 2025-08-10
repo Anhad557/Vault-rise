@@ -1,0 +1,17 @@
+import sqlite3
+
+conn = sqlite3.connect("database.db")
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER UNIQUE,
+    username TEXT,
+    coins INTEGER DEFAULT 0,
+    bonus_spins INTEGER DEFAULT 0,
+    spins_date TEXT,
+    spins_used INTEGER DEFAULT 0
+)
+""")
+conn.commit()
